@@ -111,8 +111,13 @@ def load_dense_model():
     if not os.path.exists(MODEL_PATH):
         st.error(f"Model file not found at: {MODEL_PATH}")
         return None
-    model = load_model(MODEL_PATH)
-    return model
+    try:
+        # compile=False avoids custom metric deserialization errors in Keras 3 for inference
+        model = load_model(MODEL_PATH, compile=False)
+        return model
+    except Exception as e:
+        st.error(f"Error loading model: {e}")
+        return None
 
 model = load_dense_model()
 
