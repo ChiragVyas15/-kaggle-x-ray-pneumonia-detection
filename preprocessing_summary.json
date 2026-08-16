@@ -1,0 +1,14 @@
+{
+    "total_images": 5856,
+    "train_count": 5216,
+    "val_count": 16,
+    "test_count": 624,
+    "normal_count": 1583,
+    "pneumonia_count": 4273,
+    "mean_width": 1327.880806010929,
+    "mean_height": 970.6890368852459,
+    "target_resize": [
+        224,
+        224
+    ]
+}
